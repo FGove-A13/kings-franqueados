@@ -353,6 +353,16 @@
       });
 
       if (res.ok) {
+        // Avisa a página da loja (GTM) que o lead foi enviado -> conversão Google Ads
+        try {
+          window.parent.postMessage({
+            type: 'kings_lead_franqueado',
+            email: email,
+            phone: '+55' + whatsapp.replace(/\D/g, ''),
+            estado: estado
+          }, 'https://www.lojakings.com.br');
+        } catch (e) { console.error('postMessage falhou:', e); }
+
         showStatus('success', '✅ Solicitação enviada! Nossa equipe entrará em contato em breve.');
         resetForm();
       } else {
